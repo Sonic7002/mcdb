@@ -1,4 +1,7 @@
 bcrypt==5.1.0
+-e git+ssh://git@github.com/Sonic7002/mcdb.git@29a2899eb395df9aecb2abfa2fa0914dd8aa13ba#egg=minecraft_db_cli
 passlib==1.9.6
+platformdirs==4.14.9
+psycopg2-binary==2.9.13
 SQLAlchemy==2.1.9
 typing_extensions==4.16.0
