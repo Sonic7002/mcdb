@@ -1,0 +1,25 @@
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minecraft-db-cli"
+version = "0.1.0"
+description = "Command-line manager for Minecraft server users"
+requires-python = ">=3.10"
+dependencies = [
+    "sqlalchemy",
+    "psycopg2-binary",
+    "passlib[bcrypt]",
+    "platformdirs"
+]
+
+[project.scripts]
+mcdb = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

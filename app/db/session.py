@@ -2,8 +2,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from typing import Generator
 import os
+from app.config import initialize_config
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+config = initialize_config()
+DATABASE_URL = config["database"]["url"]
 if not DATABASE_URL:
     raise RuntimeError("Database URL is missing")
 

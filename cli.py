@@ -2,7 +2,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 from uuid import UUID
-
+from app.config import get_config_path
 from app.models.user import User
 from app.repo.user_repo import UserRepo
 
@@ -31,6 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
     search = commands.add_parser("search", help="find a user by exact name")
     search.add_argument("name")
 
+    config_parser = commands.add_parser("config",help="show configuration file location")
+
     return parser
 
 
@@ -46,6 +48,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     repository = UserRepo()
     with SessionLocal() as db:
+        if args.command == "config":
+            print(f"Configuration file: {get_config_path()}")
+            return 0
+
         if args.command == "create":
             token = repository.create(db, args.name)
             if token is None:
