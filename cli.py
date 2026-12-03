@@ -5,7 +5,10 @@ from uuid import UUID
 from app.config import get_config_path
 from app.models.user import User
 from app.repo.user_repo import UserRepo
+from app.db.base import Base
+from app.db.session import engine
 
+Base.metadata.create_all(bind=engine)
 
 def parse_uuid(value: str) -> UUID:
     try:
@@ -37,7 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def print_user(user: User) -> None:
-    print(f"{user.id}\t{user.name}\t{user.created_at}")
+    created_at = user.created_at.strftime("%Y-%m-%d %H:%M:%S UTC")
+    print(f"{user.id}\t{user.name}\t{created_at}")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
